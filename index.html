@@ -1,73 +1,161 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#087e9b">
-<title>Psicología Moretti · Los Santos</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psicología Moretti · Los Santos RP</title>
 <style>
-:root{--navy:#123449;--blue:#087e9b;--cyan:#25b8c5;--pale:#eaf7f9;--ink:#203746;--muted:#6b8491;--line:#dce9ed;--white:#fff;--green:#16865b;--red:#c44d58}
-*{box-sizing:border-box}body{margin:0;background:#f3f8fa;color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:linear-gradient(115deg,#10384f,#087e9b 72%,#20aeb7);color:white;padding:25px max(22px,calc((100% - 1120px)/2));}
-.brand{display:flex;align-items:center;gap:14px}.logo{width:48px;height:48px;border-radius:15px;background:#ffffff20;border:1px solid #ffffff50;display:grid;place-items:center;font-size:26px}
-.brand small{display:block;letter-spacing:.13em;text-transform:uppercase;font-size:10px;opacity:.8}.brand h1{font-size:21px;margin:2px 0;font-weight:750}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}nav button{background:#ffffff18;color:white;border:1px solid #ffffff35;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:600}nav button.active,nav button:hover{background:white;color:var(--navy)}
-main{max-width:1120px;margin:26px auto;padding:0 20px 50px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}.welcome h2{margin:4px 0;font-size:27px;color:var(--navy)}.welcome p{margin:0;color:var(--muted)}
-.status{border:1px solid var(--line);background:white;padding:12px 15px;border-radius:14px;display:flex;align-items:center;gap:10px;box-shadow:0 5px 18px #12344908}.dot{width:9px;height:9px;border-radius:50%;background:#a7b6bd}.status.on .dot{background:#18a66d;box-shadow:0 0 0 4px #18a66d20}
-button,.btn{font:inherit}.primary{border:0;background:var(--blue);color:white;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer}.primary:hover{background:#066a83}.secondary{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:650}
-.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 8px 26px #12344908}.card h3{margin:0 0 4px;color:var(--navy);font-size:17px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
-.search{display:flex;gap:9px}.search input{flex:1;min-width:0}.field{width:100%;border:1px solid #ccdde3;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:white;outline:none}.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #25b8c51c}label{display:block;font-size:12px;font-weight:750;color:#506c7a;margin:13px 0 6px}
-.results{margin-top:13px;display:grid;gap:8px}.result{border:1px solid var(--line);padding:12px;border-radius:11px;display:flex;justify-content:space-between;gap:10px;align-items:center}.result strong{display:block}.result small{color:var(--muted)}
-.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick button{text-align:left;background:var(--pale);border:1px solid #d5edf0;border-radius:12px;padding:14px;cursor:pointer;color:var(--navy)}.quick b{display:block;font-size:14px}.quick span{font-size:12px;color:var(--muted)}
-.profileline{display:flex;align-items:center;gap:13px}.avatar{width:44px;height:44px;border-radius:14px;background:#e1f4f6;color:var(--blue);display:grid;place-items:center;font-size:20px;font-weight:800}.profileline strong{display:block}.profileline small{color:var(--muted)}
-.recent{display:grid;gap:9px}.recent-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf2f4}.recent-item:last-child{border:0}.recent-item small{display:block;color:var(--muted)}
-.panel{display:none}.panel.active{display:block}.notice{background:#fff8e8;border:1px solid #f1e2b9;color:#795d20;padding:12px 14px;border-radius:11px;font-size:13px;margin-top:16px}
-footer{text-align:center;color:#8aa0aa;font-size:12px;padding:20px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}.search{flex-direction:column}.brand h1{font-size:18px}}
+:root{--navy:#123f55;--blue:#087e98;--teal:#16a7b3;--pale:#eaf7f7;--ink:#17394a;--muted:#6d8490;--line:#dce8eb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f2f7f8;color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(110deg,#123f55,#087e98 68%,#1ab2b8);color:white;padding:22px max(22px,calc((100% - 1120px)/2))}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:13px;background:#ffffff25;display:grid;place-items:center;font-size:28px;font-weight:700}
+.brand small{display:block;letter-spacing:1px;font-size:10px;font-weight:700;opacity:.8}.brand strong{font-size:20px}
+nav{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}nav button{background:#ffffff18;color:white;border:1px solid #ffffff30;border-radius:10px;padding:10px 15px;cursor:pointer;font-weight:650}nav button.active,nav button:hover{background:white;color:var(--navy)}
+main{max-width:1120px;margin:26px auto;padding:0 18px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.5px}
+h1{font-size:25px;margin:3px 0}.sub{color:var(--muted);margin:0 0 20px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #123f5509;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cardlink{background:var(--pale);border:1px solid #d5eded;padding:15px;border-radius:12px;cursor:pointer;text-align:left;color:var(--ink);font-weight:700}
+button.primary{background:var(--blue);color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer}
+button.secondary{background:white;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);font-weight:650;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.page{display:none}.page.active{display:block}
+label{display:block;font-weight:700;margin:12px 0 6px}input[type=text],input[type=date],textarea,select{width:100%;border:1px solid #cfdddf;border-radius:9px;padding:11px;font:inherit;color:var(--ink);background:white}
+textarea{min-height:90px;resize:vertical}.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.group{border-top:1px solid var(--line);padding-top:13px;margin-top:15px}.group h3{margin:0 0 9px;font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{position:relative}.chip input{position:absolute;opacity:0;pointer-events:none}.chip span{display:inline-block;padding:8px 12px;border:1px solid #cddfe2;border-radius:999px;background:#f8fbfb;cursor:pointer;font-size:13px}
+.chip input:checked+span{background:#d9f3f2;border-color:#1399a8;color:#07586b;box-shadow:inset 0 0 0 1px #1399a8;font-weight:750}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.hint{background:#fff8e8;border:1px solid #f1dfb5;padding:11px 13px;border-radius:10px;color:#6b5421;font-size:13px}
+.notice{color:var(--muted);font-size:12px;margin-top:12px}.status{display:inline-flex;align-items:center;gap:7px;background:#f3f7f7;border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:13px}
+@media(max-width:760px){.grid,.fieldrow{grid-template-columns:1fr}main{margin:18px auto}.panel{padding:16px}}
+@media print{header,nav,.no-print{display:none!important}body{background:white}.panel{box-shadow:none;border:0}main{max-width:none;margin:0;padding:0}}
 </style>
 </head>
 <body>
 <header>
- <div class="brand"><div class="logo">✚</div><div><small>Los Santos · Departamento de bienestar</small><h1>Psicología Moretti</h1></div></div>
+ <div class="brand"><div class="logo">+</div><div><small>LOS SANTOS · DEPARTAMENTO DE BIENESTAR</small><strong>Psicología Moretti</strong></div></div>
  <nav>
-  <button class="active" data-tab="inicio">Inicio</button><button data-tab="documentos">Documentos</button><button data-tab="personal">Mi ficha</button><button data-tab="ayuda">Información</button>
+  <button class="active" data-page="inicio">Inicio</button><button data-page="documentos">Documentos</button><button data-page="ficha">Mi ficha</button><button data-page="informacion">Información</button>
  </nav>
 </header>
 <main>
-<section id="inicio" class="panel active">
- <div class="welcome"><div><div class="eyebrow">Área profesional</div><h2>Centro de Psicología</h2><p>Gestión interna de consultas y documentación · Uso exclusivo de roleplay.</p></div>
- <div class="status" id="status"><span class="dot"></span><span id="statusText">Fuera de servicio</span><button class="primary" id="serviceBtn">Entrar de servicio</button></div></div>
+<section id="inicio" class="page active">
+ <div class="eyebrow">ÁREA PROFESIONAL</div><h1>Centro de Psicología</h1><p class="sub">Gestión interna de consultas y documentación · Uso exclusivo de roleplay.</p>
  <div class="grid">
-  <div class="card"><h3>Buscar documento</h3><p class="sub">Encuentra rápidamente una plantilla o procedimiento.</p>
-   <div class="search"><input id="search" class="field" placeholder="Buscar: primera consulta, seguimiento, alta…"><button class="primary" id="searchBtn">Buscar</button></div>
-   <div class="results" id="results"><div class="result"><div><strong>Primera consulta</strong><small>Plantilla · Evaluación inicial</small></div><button class="secondary" data-doc="Primera consulta">Abrir</button></div><div class="result"><div><strong>Seguimiento</strong><small>Plantilla · Evolución del paciente</small></div><button class="secondary" data-doc="Seguimiento">Abrir</button></div><div class="result"><div><strong>Informe de alta</strong><small>Plantilla · Cierre de expediente</small></div><button class="secondary" data-doc="Informe de alta">Abrir</button></div></div>
+  <div class="panel"><h3>Buscar documento</h3><p class="sub">Encuentra rápidamente una plantilla o procedimiento.</p><input id="search" type="text" placeholder="Buscar: primera consulta, seguimiento, alta...">
+   <div style="margin-top:12px"><button class="cardlink" style="width:100%;text-align:left" onclick="openConsult()">Primera consulta <span style="float:right">Abrir →</span><small style="display:block;color:#718793;font-weight:400">Formulario interactivo con bocadillos seleccionables y PDF</small></button></div>
   </div>
-  <div class="card"><h3>Accesos rápidos</h3><p class="sub">Herramientas habituales del centro.</p><div class="quick">
-   <button data-tabgo="documentos"><b>▤ Documentos</b><span>Plantillas y registros</span></button><button data-tabgo="personal"><b>♙ Mi ficha</b><span>Datos profesionales</span></button><button id="recentBtn"><b>◷ Recientes</b><span>Últimos documentos</span></button><button data-tabgo="ayuda"><b>ⓘ Ayuda</b><span>Información del centro</span></button>
+  <div class="panel"><h3>Accesos rápidos</h3><div class="cards">
+   <button class="cardlink" onclick="go('documentos')">▤ Documentos<small style="display:block;font-weight:400">Plantillas y registros</small></button>
+   <button class="cardlink" onclick="go('ficha')">♟ Mi ficha<small style="display:block;font-weight:400">Datos profesionales y firma</small></button>
+   <button class="cardlink" onclick="go('informacion')">ⓘ Ayuda<small style="display:block;font-weight:400">Información del centro</small></button>
+   <div class="cardlink" style="cursor:default">◷ Servicio<small style="display:block;font-weight:400">Control local de servicio</small></div>
   </div></div>
-  <div class="card"><h3>Tu ficha profesional</h3><p class="sub">Esta información se utilizará en las plantillas.</p><div class="profileline"><div class="avatar" id="avatar">PM</div><div><strong id="profileName">Nombre y apellidos</strong><small id="profileRole">Psicóloga · Psicología Moretti</small></div></div><button class="secondary" style="margin-top:15px" data-tabgo="personal">Editar ficha</button></div>
-  <div class="card"><h3>Documentos recientes</h3><p class="sub">Guardados en este dispositivo.</p><div class="recent" id="recent"><span class="sub">Todavía no has abierto documentos.</span></div></div>
  </div>
- <div class="notice">Esta primera versión guarda la ficha y el historial únicamente en este navegador. Todavía no está conectada al servidor de GTA ni a Discord.</div>
+ <div class="panel"><h3>Primera consulta</h3><p class="sub">Abre la plantilla, selecciona las respuestas y genera el documento.</p><button class="primary" onclick="openConsult()">Crear primera consulta</button></div>
 </section>
-<section id="documentos" class="panel"><div class="card"><div class="eyebrow">Biblioteca</div><h2>Documentación del centro</h2><p class="sub">Plantillas de roleplay para la actividad de Psicología Moretti.</p><div class="results" id="docList"></div></div></section>
-<section id="personal" class="panel"><div class="card" style="max-width:650px"><div class="eyebrow">Perfil</div><h2>Mi ficha profesional</h2><p class="sub">Completa tus datos para incorporarlos a los documentos.</p><label>Nombre y apellidos</label><input id="name" class="field" placeholder="Ej. Valentina Moretti"><label>Cargo</label><select id="role" class="field"><option>Psicóloga titular</option><option>Directora</option><option>Subdirectora</option><option>Psicóloga</option><option>Personal en prácticas</option></select><label>Firma profesional (opcional)</label><input id="signature" class="field" placeholder="Si se deja vacío, se usará el nombre"><button class="primary" id="saveProfile" style="margin-top:18px">Guardar ficha</button><span id="saved" style="margin-left:12px;color:var(--green)"></span></div></section>
-<section id="ayuda" class="panel"><div class="card"><div class="eyebrow">Psicología Moretti</div><h2>Información del centro</h2><p>Portal interno para la gestión de servicios psicológicos dentro del servidor de roleplay de Los Santos.</p><p><b>Comandos:</b> configura aquí los comandos oficiales de tu servidor cuando estén confirmados.</p><p><b>Contacto:</b> añade aquí el canal de Discord o el método de contacto del departamento.</p><div class="notice">No introduzcas datos médicos reales ni información personal de personas reales. Utiliza únicamente datos ficticios del roleplay.</div></div></section>
+
+<section id="documentos" class="page">
+ <div class="eyebrow">PLANTILLAS</div><h1>Documentos</h1><p class="sub">Formularios internos ficticios para el servidor de roleplay.</p>
+ <div class="panel"><button class="cardlink" style="width:100%;text-align:left" onclick="openConsult()">Primera consulta <span style="float:right">Abrir →</span><small style="display:block;color:#718793;font-weight:400">Registro inicial de una consulta ficticia.</small></button></div>
+</section>
+
+<section id="consulta" class="page">
+ <div class="eyebrow">DOCUMENTO · PSICOLOGÍA MORETTI</div><h1>Primera consulta</h1><p class="sub">Selecciona los bocadillos que correspondan a la escena de roleplay.</p>
+ <div class="hint">Plantilla ficticia para roleplay. Las opciones son etiquetas narrativas, no diagnósticos ni evaluaciones clínicas reales.</div>
+ <div class="panel">
+  <div class="fieldrow">
+   <div><label for="personaje">Nombre del personaje</label><input id="personaje" type="text" placeholder="Nombre IC"></div>
+   <div><label for="idpersonaje">ID / expediente RP</label><input id="idpersonaje" type="text" placeholder="Identificador ficticio"></div>
+   <div><label for="fecha">Fecha de consulta</label><input id="fecha" type="date"></div>
+   <div><label for="profesional">Profesional</label><input id="profesional" type="text" readonly></div>
+  </div>
+  <div class="group"><h3>Motivo de la visita</h3><div class="chips">
+   <label class="chip"><input type="checkbox" name="motivo" value="Primera visita"><span>Primera visita</span></label>
+   <label class="chip"><input type="checkbox" name="motivo" value="Seguimiento personal"><span>Seguimiento personal</span></label>
+   <label class="chip"><input type="checkbox" name="motivo" value="Situación familiar"><span>Situación familiar</span></label>
+   <label class="chip"><input type="checkbox" name="motivo" value="Conflicto interpersonal"><span>Conflicto interpersonal</span></label>
+   <label class="chip"><input type="checkbox" name="motivo" value="Estrés por acontecimientos del RP"><span>Estrés por acontecimientos del RP</span></label>
+   <label class="chip"><input type="checkbox" name="motivo" value="Otro motivo"><span>Otro motivo</span></label>
+  </div></div>
+  <div class="group"><h3>¿Cómo describe el personaje su estado en esta escena?</h3><div class="chips">
+   <label class="chip"><input type="checkbox" name="estado" value="Tranquilo/a"><span>Tranquilo/a</span></label>
+   <label class="chip"><input type="checkbox" name="estado" value="Preocupado/a"><span>Preocupado/a</span></label>
+   <label class="chip"><input type="checkbox" name="estado" value="Nervioso/a"><span>Nervioso/a</span></label>
+   <label class="chip"><input type="checkbox" name="estado" value="Confundido/a"><span>Confundido/a</span></label>
+   <label class="chip"><input type="checkbox" name="estado" value="Frustrado/a"><span>Frustrado/a</span></label>
+   <label class="chip"><input type="checkbox" name="estado" value="Animado/a"><span>Animado/a</span></label>
+   <label class="chip"><input type="checkbox" name="estado" value="Prefiere no expresarlo"><span>Prefiere no expresarlo</span></label>
+  </div></div>
+  <div class="group"><h3>Temas que desea tratar</h3><div class="chips">
+   <label class="chip"><input type="checkbox" name="temas" value="Relaciones personales"><span>Relaciones personales</span></label>
+   <label class="chip"><input type="checkbox" name="temas" value="Familia"><span>Familia</span></label>
+   <label class="chip"><input type="checkbox" name="temas" value="Trabajo"><span>Trabajo</span></label>
+   <label class="chip"><input type="checkbox" name="temas" value="Acontecimientos recientes"><span>Acontecimientos recientes</span></label>
+   <label class="chip"><input type="checkbox" name="temas" value="Adaptación a la ciudad"><span>Adaptación a la ciudad</span></label>
+   <label class="chip"><input type="checkbox" name="temas" value="Metas personales"><span>Metas personales</span></label>
+  </div></div>
+  <div class="group"><h3>Objetivo acordado para la escena</h3><div class="chips">
+   <label class="chip"><input type="checkbox" name="objetivo" value="Ordenar ideas"><span>Ordenar ideas</span></label>
+   <label class="chip"><input type="checkbox" name="objetivo" value="Expresar lo ocurrido"><span>Expresar lo ocurrido</span></label>
+   <label class="chip"><input type="checkbox" name="objetivo" value="Valorar alternativas"><span>Valorar alternativas</span></label>
+   <label class="chip"><input type="checkbox" name="objetivo" value="Preparar seguimiento"><span>Preparar seguimiento</span></label>
+   <label class="chip"><input type="checkbox" name="objetivo" value="Cerrar la consulta"><span>Cerrar la consulta</span></label>
+  </div></div>
+  <div class="group"><h3>Observaciones de la consulta</h3><label for="observaciones">Resumen escrito</label><textarea id="observaciones" placeholder="Anota un breve resumen de la conversación ficticia..."></textarea></div>
+  <div class="group"><h3>Próximo paso / acuerdo</h3><div class="chips">
+   <label class="chip"><input type="checkbox" name="proximo" value="Nueva cita"><span>Nueva cita</span></label>
+   <label class="chip"><input type="checkbox" name="proximo" value="Seguimiento por el centro"><span>Seguimiento por el centro</span></label>
+   <label class="chip"><input type="checkbox" name="proximo" value="Consulta finalizada"><span>Consulta finalizada</span></label>
+   <label class="chip"><input type="checkbox" name="proximo" value="Pendiente de acordar"><span>Pendiente de acordar</span></label>
+  </div></div>
+  <div class="actions no-print"><button class="primary" onclick="makePDF()">↓ Generar y descargar PDF</button><button class="secondary" onclick="resetForm()">Limpiar formulario</button><button class="secondary" onclick="go('ficha')">Editar mi firma</button></div>
+  <p class="notice">El PDF se genera en tu navegador. No se envían los datos a un servidor.</p>
+ </div>
+</section>
+
+<section id="ficha" class="page">
+ <div class="eyebrow">PERFIL PROFESIONAL</div><h1>Mi ficha</h1><p class="sub">Estos datos aparecerán en el PDF de primera consulta.</p>
+ <div class="panel">
+  <label for="nombrepro">Nombre profesional</label><input id="nombrepro" type="text" placeholder="Tu nombre IC">
+  <label for="cargo">Cargo / puesto</label><input id="cargo" type="text" placeholder="Psicóloga · Psicología Moretti">
+  <label for="firma">Firma profesional (texto)</label><input id="firma" type="text" placeholder="Escribe cómo quieres que aparezca tu firma">
+  <div class="hint" style="margin-top:14px">La firma se insertará como texto en el PDF. Esta versión no captura una firma manuscrita dibujada.</div>
+  <div class="actions"><button class="primary" onclick="saveProfile()">Guardar mi ficha</button><span id="saved" class="status">Sin guardar cambios</span></div>
+ </div>
+</section>
+
+<section id="informacion" class="page">
+ <div class="eyebrow">CENTRO</div><h1>Información</h1>
+ <div class="panel"><h3>Psicología Moretti · Los Santos RP</h3><p>Portal de documentación y gestión interna para escenas ficticias de roleplay.</p><p class="notice">No introduzcas datos personales reales ni información médica real. Los datos se guardan únicamente en el almacenamiento local de este navegador y no se sincronizan entre dispositivos.</p></div>
+</section>
 </main>
-<footer>Psicología Moretti · Los Santos · Portal de roleplay</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
-function tab(id){$$('.panel').forEach(p=>p.classList.toggle('active',p.id===id));$$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
-$$('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-$$('[data-tabgo]').forEach(b=>b.onclick=()=>tab(b.dataset.tabgo));
-const docs=[['Primera consulta','Evaluación inicial y motivo de consulta'],['Seguimiento','Registro de evolución de una consulta'],['Informe de alta','Resumen de cierre de expediente'],['Certificado de asistencia','Justificante de asistencia a consulta'],['Derivación','Documento de derivación interna']];
-function openDoc(title){let recent=JSON.parse(localStorage.getItem('pm_recent')||'[]');recent=[title,...recent.filter(x=>x!==title)].slice(0,5);localStorage.setItem('pm_recent',JSON.stringify(recent));renderRecent();alert('Plantilla «'+title+'» seleccionada. En la siguiente fase añadiremos su formulario editable.');}
-function renderDocs(filter=''){let list=docs.filter(d=>(d[0]+' '+d[1]).toLowerCase().includes(filter.toLowerCase()));$('#results').innerHTML=list.length?list.map(d=>`<div class="result"><div><strong>${d[0]}</strong><small>${d[1]}</small></div><button class="secondary" data-open="${d[0]}">Abrir</button></div>`).join(''):'<p class="sub">No se han encontrado documentos.</p>';$('#docList').innerHTML=docs.map(d=>`<div class="result"><div><strong>${d[0]}</strong><small>${d[1]}</small></div><button class="secondary" data-open="${d[0]}">Abrir</button></div>`).join('');$$('[data-open]').forEach(b=>b.onclick=()=>openDoc(b.dataset.open))}
-$('#searchBtn').onclick=()=>renderDocs($('#search').value);$('#search').addEventListener('keydown',e=>{if(e.key==='Enter')renderDocs($('#search').value)});renderDocs();
-function renderRecent(){let r=JSON.parse(localStorage.getItem('pm_recent')||'[]');$('#recent').innerHTML=r.length?r.map(x=>`<div class="recent-item"><span>${x}<small>Documento consultado</small></span><span>›</span></div>`).join(''):'<span class="sub">Todavía no has abierto documentos.</span>'}
-renderRecent();$('#recentBtn').onclick=()=>{$('#recent').scrollIntoView({behavior:'smooth',block:'center'})};
-function loadProfile(){let p=JSON.parse(localStorage.getItem('pm_profile')||'{}');$('#name').value=p.name||'';$('#role').value=p.role||'Psicóloga titular';$('#signature').value=p.signature||'';$('#profileName').textContent=p.name||'Nombre y apellidos';$('#profileRole').textContent=(p.role||'Psicóloga titular')+' · Psicología Moretti';$('#avatar').textContent=p.name?p.name.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase():'PM'}
-$('#saveProfile').onclick=()=>{localStorage.setItem('pm_profile',JSON.stringify({name:$('#name').value,role:$('#role').value,signature:$('#signature').value}));loadProfile();$('#saved').textContent='Ficha guardada';setTimeout(()=>$('#saved').textContent='',2200)};loadProfile();
-let on=false;$('#serviceBtn').onclick=()=>{on=!on;$('#status').classList.toggle('on',on);$('#statusText').textContent=on?'En servicio':'Fuera de servicio';$('#serviceBtn').textContent=on?'Salir de servicio':'Entrar de servicio'};
+const $=id=>document.getElementById(id);
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function openConsult(){go('consulta');$('profesional').value=localStorage.getItem('pm_nombre')||'';if(!$('fecha').value)$('fecha').value=new Date().toISOString().slice(0,10)}
+function saveProfile(){localStorage.setItem('pm_nombre',$('nombrepro').value.trim());localStorage.setItem('pm_cargo',$('cargo').value.trim());localStorage.setItem('pm_firma',$('firma').value.trim());$('profesional').value=$('nombrepro').value.trim();$('saved').textContent='Ficha guardada en este navegador'}
+function loadProfile(){$('nombrepro').value=localStorage.getItem('pm_nombre')||'';$('cargo').value=localStorage.getItem('pm_cargo')||'Psicóloga · Psicología Moretti';$('firma').value=localStorage.getItem('pm_firma')||''}
+function picks(name){return [...document.querySelectorAll('input[name="'+name+'"]:checked')].map(x=>x.value)}
+function addText(doc,label,value,y){const lines=doc.splitTextToSize(label+': '+(value||'No indicado'),170);doc.text(lines,20,y);return y+lines.length*6+3}
+function makePDF(){
+ if(!window.jspdf){alert('No se ha podido cargar el generador PDF. Comprueba tu conexión e inténtalo de nuevo.');return}
+ const {jsPDF}=window.jspdf;const doc=new jsPDF();let y=20;
+ doc.setFillColor(8,126,152);doc.rect(0,0,210,35,'F');doc.setTextColor(255,255,255);doc.setFontSize(18);doc.text('PSICOLOGÍA MORETTI',20,16);doc.setFontSize(10);doc.text('LOS SANTOS · DEPARTAMENTO DE BIENESTAR · ROLEPLAY',20,25);
+ doc.setTextColor(23,57,74);doc.setFontSize(16);doc.text('REGISTRO DE PRIMERA CONSULTA',20,47);doc.setFontSize(10);y=58;
+ y=addText(doc,'Personaje',$('personaje').value,y);y=addText(doc,'ID / expediente RP',$('idpersonaje').value,y);y=addText(doc,'Fecha',$('fecha').value,y);y=addText(doc,'Profesional',$('profesional').value||localStorage.getItem('pm_nombre'),y);
+ const sections=[['Motivo de la visita',picks('motivo')],['Estado expresado',picks('estado')],['Temas tratados',picks('temas')],['Objetivo acordado',picks('objetivo')],['Próximo paso',picks('proximo')]];
+ for(const [label,vals] of sections){if(y>260){doc.addPage();y=20}y=addText(doc,label,vals.length?vals.join(' · '):'No seleccionado',y)}
+ if(y>245){doc.addPage();y=20}y=addText(doc,'Observaciones',$('observaciones').value,y);
+ y+=8;if(y>255){doc.addPage();y=20}
+ doc.setDrawColor(8,126,152);doc.line(20,y,85,y);y+=8;doc.setFontSize(10);doc.text('Firma profesional: '+(localStorage.getItem('pm_firma')||'Sin firma configurada'),20,y);
+ y+=7;doc.text('Cargo: '+(localStorage.getItem('pm_cargo')||'Psicología Moretti'),20,y);
+ doc.setFontSize(8);doc.setTextColor(110,132,144);doc.text('Documento ficticio de roleplay. No constituye un informe clínico real.',20,287);
+ const safe=($('personaje').value||'personaje').trim().replace(/[^a-z0-9_-]+/gi,'_');doc.save('Primera_consulta_'+safe+'.pdf');
+}
+function resetForm(){document.querySelectorAll('#consulta input[type=checkbox]').forEach(x=>x.checked=false);['personaje','idpersonaje','observaciones'].forEach(id=>$(id).value='');}
+loadProfile();
 </script>
 </body></html>
